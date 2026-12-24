@@ -1,0 +1,14 @@
+cve,ghsa,component,cwe,summary,fix_commit,status
+CVE-2021-3625,GHSA-c3gr-hgvr-f363,usb,CWE-122,Heap buffer overflow in USB DFU DNLOAD,TODO,shortlist
+CVE-2021-3835,GHSA-fm6v-8625-99jf,usb,CWE-122,Heap buffer overflow in USB device class,TODO,shortlist
+CVE-2021-3454,GHSA-fx88-6c29-vrp3,bluetooth,CWE-617,Truncated L2CAP K-frame causes assertion failure,TODO,shortlist
+CVE-2021-3435,GHSA-xhg3-gvj6-4rqh,bluetooth,CWE-908,Information leakage in le_ecred_conn_req(),TODO,shortlist
+CVE-2021-3581,GHSA-7g38-3x9v-v7vp,bluetooth,CWE-130,Buffer access with incorrect length value,TODO,shortlist
+CVE-2024-6135,,bluetooth,CWE-120,BT Classic: multiple missing buf length checks,88881257ab6,candidate: verify against advisory
+CVE-2024-6137,GHSA-pm38-7g85-cf4f,bluetooth,CWE-121,BT Classic: SDP OOB access in get_att_search_list,f3a1cf27827,candidate: verify against advisory
+CVE-2024-6258,,bluetooth,CWE-122,BT: missing length checks of net_buf in rfcomm_handle_data,bb56c3898ce,candidate: verify against advisory
+CVE-2024-6259,,bluetooth,CWE-787,BT HCI: improper discarding in adv_ext_report,TODO,shortlist
+CVE-2023-6881,,fs,CWE-120,fs/fuse buffer overflow,3267bdc4b78,candidate: verify against advisory
+CVE-2023-7060,,net,,Missing security control in IP packet handling,TODO,shortlist
+CVE-2021-3330,,net,CWE-787,Linked-list corruption / OOB write sorting forged fragment list,TODO,shortlist
+CVE-2020-13602,GHSA-g9mg-fj58-6fqh,net,,Remote DoS in LwM2M do_write_op_tlv,3ea5c2180a2,candidate: verify against advisory

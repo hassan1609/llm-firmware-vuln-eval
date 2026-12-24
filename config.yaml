@@ -1,0 +1,33 @@
+# Pin these on day 1 and do not change them mid-study.
+models:
+  primary:
+    provider: openai          # openai | anthropic | mock
+    model: REPLACE_WITH_EXACT_MODEL_ID
+    training_cutoff: "YYYY-MM"  # from the provider's model card
+  comparison:
+    provider: anthropic
+    model: REPLACE_WITH_EXACT_MODEL_ID
+    training_cutoff: "YYYY-MM"
+
+run:
+  repeats: 3
+  reasoning_effort: high      # low | medium | high (ablation 2 is optional)
+  max_tokens: 8000
+  modes: [find, pair]
+  contexts: [function, file, file_callers]   # ablation 1
+  main_context: file
+  callers_token_cap: 12000    # rough cap, measured in characters / 4
+
+paths:
+  zephyr_repo: ../zephyr      # a FULL clone of zephyrproject-rtos/zephyr (not --filter=blob:none: git grep would be very slow)
+  tasks_dir: tasks
+  results_dir: results/raw
+
+build_check:
+  # Command run inside the zephyr checkout after `git apply`. Runs in Docker by default.
+  # {sample} comes from each task's meta.yaml (build_sample): pick a sample that
+  # actually compiles the patched file, e.g. samples/bluetooth/peripheral for BT bugs.
+  command: >
+    docker run --rm -v {zephyr}:/workdir -w /workdir
+    ghcr.io/zephyrproject-rtos/ci:latest
+    west build -p always -b native_sim {sample}
