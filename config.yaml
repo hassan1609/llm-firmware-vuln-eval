@@ -1,7 +1,7 @@
 # Pin these on day 1 and do not change them mid-study.
 models:
   primary:
-    provider: openai          # openai | anthropic | mock
+    provider: openai          # openai | anthropic | gemini | openrouter | mock
     model: REPLACE_WITH_EXACT_MODEL_ID
     training_cutoff: "YYYY-MM"  # from the provider's model card
   comparison:
