@@ -1,20 +1,20 @@
 # Pin these on day 1 and do not change them mid-study.
 models:
   primary:
-    provider: openai          # openai | anthropic | gemini | openrouter | mock
-    model: REPLACE_WITH_EXACT_MODEL_ID
-    training_cutoff: "YYYY-MM"  # from the provider's model card
+    provider: codex_cli       # ChatGPT plan via Codex CLI 0.171
+    model: gpt-6.3-astra
+    training_cutoff: "unknown"  # not published at time of writing; contamination is discussed in the paper
   comparison:
-    provider: anthropic
-    model: REPLACE_WITH_EXACT_MODEL_ID
-    training_cutoff: "YYYY-MM"
+    provider: antigravity_cli # Google AI plan via Antigravity CLI 1.6.4
+    model: gemini-4-neon-high
+    training_cutoff: "2026-03"  # Gemini 4 family knowledge cutoff per Google's model cards
 
 run:
   repeats: 3
   reasoning_effort: high      # low | medium | high (ablation 2 is optional)
   max_tokens: 8000
   modes: [find, pair]
-  contexts: [function, file, file_callers]   # ablation 1
+  contexts: [function, file, file_callers]   # ablation 1 (file_callers needs the full Zephyr clone)
   main_context: file
   callers_token_cap: 12000    # rough cap, measured in characters / 4
 
